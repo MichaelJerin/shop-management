@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's work</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="user">
+<header><strong>Shop counter</strong><nav><a href="/home.html" aria-current=page>Today's work</a></nav><a id="mini" href="/profile.html" aria-label="Your profile"></a><button id="logout">Log out</button></header>
+<main>
+<div class="hero"><span id="avatar" aria-hidden="true"></span><div><h1 id="hello">Today's work</h1><p id="sub"></p></div></div>
+<section class="card gap"><h2>Add work</h2><form id="work">
+<label>Work done<input name="title" maxlength="100" placeholder="For example, cleaned the display shelves" required></label>
+<label>Details (optional)<input name="description" maxlength="500"></label>
+<button id="save">Add</button></form></section>
+<section class="card"><h2 id="heading">Done today</h2>
+<div class="filters"><label>Search work<input id="q" type="search" placeholder="Work done or details"></label>
+<label>Date<input id="date" type="date"></label><button type="button" id="clear">Show today</button></div>
+<ul id="list" data-empty="No work found."></ul></section>
+<p id="msg" role="alert"></p>
+</main>
+<script src="/js/app.js"></script><script src="/js/works.js"></script><script src="/js/user.js"></script>
+</body>
+</html>

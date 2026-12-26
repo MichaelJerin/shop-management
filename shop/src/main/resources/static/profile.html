@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="user">
+<header><strong>Shop counter</strong><nav><a href="/home.html">Today's work</a></nav><a id="mini" href="/profile.html" aria-label="Your profile"></a><button id="logout">Log out</button></header>
+<main>
+<div class="hero"><span id="avatar" aria-hidden="true"></span><div><h1 id="hello">Profile</h1><p id="sub"></p></div></div>
+<dl id="info" class="card"><dt>User ID:</dt><dd id="uid"></dd><dt>Email ID:</dt><dd id="email"></dd></dl>
+<div class="pair"><section class="card"><h2>Your name</h2><form id="name"><label>Name<input name="name" maxlength="100" required></label><button>Save name</button></form></section>
+<section class="card"><h2>Change password</h2><form id="password"><label>Current password<input name="currentPassword" type="password" required></label>
+<label>New password (8 or more characters)<input name="newPassword" type="password" minlength="8" maxlength="72" required></label><button>Change password</button></form></section></div>
+<p id="msg" role="alert"></p>
+</main>
+<script src="/js/app.js"></script><script src="/js/common.js"></script><script src="/js/profile.js"></script><script src="/js/user.js"></script>
+</body>
+</html>

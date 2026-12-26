@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bills</title><link rel="stylesheet" href="/css/style.css"><style>
+.cols { display:grid; grid-template-columns:360px 1fr; gap:14px; align-items:start; margin-bottom:14px; }
+.item { display:grid; grid-template-columns:1fr 110px auto; gap:8px; }
+#sheet { background:#fff; color:#000; padding:40px; font:14px/1.6 Cambria, Georgia, serif; overflow-wrap:anywhere; }
+#sheet h2 { text-align:center; color:#365f91; font-size:1.4rem; }
+#sheet .top { display:flex; justify-content:space-between; gap:24px; margin-bottom:16px; }
+#sheet table { width:100%; border-collapse:collapse; margin-bottom:24px; }
+#sheet th, #sheet td { border:1px solid #000; padding:6px 10px; text-align:left; vertical-align:top; }
+#sheet p { margin:0; white-space:pre-line; } #sheet .block { margin-top:24px; }
+@media (max-width:900px) { .cols { grid-template-columns:1fr; } #sheet { padding:16px; } }
+@media print {
+  @page { size:A4; margin:18mm; }
+  body { background:#fff; } header, h1, form, .saved, #msg { display:none !important; }
+  main, .cols { display:block; max-width:none; margin:0; padding:0; } #sheet { padding:0; }
+}
+</style>
+</head>
+<body class="">
+<header><strong>Shop counter</strong><nav><a href="/admin.html">Dashboard</a><a href="/categories.html">Categories</a><a href="/work-log.html">Work log</a><a href="/bills.html" aria-current=page>Bills</a><a href="/staff.html">Staff</a></nav><button id="logout">Log out</button></header>
+<main>
+<h1>Bills</h1>
+<p id="msg" role="alert"></p>
+<div class="cols">
+<form id="bill" class="card" autocomplete="off"><h2>Saved in the database</h2><label>Bill number<input name="billNo" readonly placeholder="Assigned on save"></label><label>Bill date<input name="billDate" type="date" required></label><label>Client name<input name="clientName" maxlength="150" required></label><label>Description<input name="description" maxlength="500" required></label><label>Details heading<input name="detailsTitle" maxlength="100" value="Influencer Details"></label>
+<h2>Names and amounts</h2><div id="items"></div><button type="button" id="add">Add name</button>
+<h2>Printed only</h2><label>Company address<textarea name="address" rows="4"></textarea></label><label>GST<input name="gst" ></label><h2>Payment details (kept on this computer)</h2><label>Account holder name<input name="holder" ></label><label>Account number<input name="account" ></label><label>IFSC<input name="ifsc" ></label><label>SWIFT code<input name="swift" ></label><label>Bank name<input name="bank" ></label><label>Branch<input name="branch" ></label><label>Aadhaar number<input name="aadhaar" ></label><label>PAN number<input name="pan" ></label>
+<button type="button" id="keep">Save payment details</button><button type="button" id="forget">Delete payment details</button>
+<button>Save and print</button><button type="button" id="new">New bill</button></form>
+<article id="sheet"></article>
+</div>
+<section class="card saved"><h2>Saved bills</h2><ul id="list" data-empty="No bills saved yet."></ul></section>
+</main>
+<script src="/js/app.js"></script><script src="/js/common.js"></script><script src="/js/bills.js"></script>
+</body>
+</html>
