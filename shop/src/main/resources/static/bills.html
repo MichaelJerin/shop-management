@@ -2,33 +2,52 @@
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bills</title><link rel="stylesheet" href="/css/style.css"><style>
-.cols { display:grid; grid-template-columns:360px 1fr; gap:14px; align-items:start; margin-bottom:14px; }
-.item { display:grid; grid-template-columns:1fr 110px auto; gap:8px; }
-#sheet { background:#fff; color:#000; padding:40px; font:14px/1.6 Cambria, Georgia, serif; overflow-wrap:anywhere; }
-#sheet h2 { text-align:center; color:#365f91; font-size:1.4rem; }
-#sheet .top { display:flex; justify-content:space-between; gap:24px; margin-bottom:16px; }
-#sheet table { width:100%; border-collapse:collapse; margin-bottom:24px; }
-#sheet th, #sheet td { border:1px solid #000; padding:6px 10px; text-align:left; vertical-align:top; }
-#sheet p { margin:0; white-space:pre-line; } #sheet .block { margin-top:24px; }
-@media (max-width:900px) { .cols { grid-template-columns:1fr; } #sheet { padding:16px; } }
+.cols { display:grid; grid-template-columns:380px 1fr; gap:14px; align-items:start; margin-bottom:14px; }
+.item { display:grid; grid-template-columns:1fr 64px 90px auto; gap:6px; margin-bottom:6px; }
+#sheet { display:flex; flex-direction:column; min-height:900px; background:#fff; color:#222; overflow-wrap:anywhere; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+.inner { padding:48px 56px 16px; flex:1; }
+.head, .parties { display:flex; justify-content:space-between; gap:24px; }
+.head img { max-width:140px; max-height:70px; }
+.parties > div { width:48%; }
+#sheet h2 { font-size:3.4rem; font-weight:700; color:#222; margin:24px 0 12px; }
+#sheet p { margin:0 0 4px; white-space:pre-line; }
+#sheet table { width:100%; border-collapse:collapse; margin:28px 0; }
+#sheet th { background:#e8e8e8; font-weight:400; }
+#sheet th, #sheet td { padding:8px 12px; text-align:right; }
+#sheet th:first-child, #sheet td:first-child { text-align:left; }
+#sheet tr.total td { border-block:1px solid #ccc; font-weight:700; }
+#sheet svg { display:block; width:100%; height:150px; }
+@media (max-width:900px) { .cols { grid-template-columns:1fr; } .inner { padding:20px; } }
 @media print {
-  @page { size:A4; margin:18mm; }
+  @page { size:A4; margin:0; }
   body { background:#fff; } header, h1, form, .saved, #msg { display:none !important; }
-  main, .cols { display:block; max-width:none; margin:0; padding:0; } #sheet { padding:0; }
+  main, .cols { display:block; max-width:none; margin:0; padding:0; }
+  #sheet { min-height:296mm; } .inner { padding:32px 48px 8px; }
+  #sheet h2 { margin:12px 0 8px; } #sheet table { margin:16px 0; } #sheet svg { height:100px; }
 }
 </style>
 </head>
 <body class="">
-<header><strong>Shop counter</strong><nav><a href="/admin.html">Dashboard</a><a href="/categories.html">Categories</a><a href="/work-log.html">Work log</a><a href="/bills.html" aria-current=page>Bills</a><a href="/staff.html">Staff</a></nav><button id="logout">Log out</button></header>
+<header><strong>Shop counter</strong><nav><a href="/admin.html">Dashboard</a><a href="/categories.html">Categories</a><a href="/users.html">Users</a><a href="/tasks.html">Tasks</a><a href="/records.html">Records</a><a href="/bills.html" aria-current=page>Bills</a></nav><button id="logout">Log out</button></header>
 <main>
 <h1>Bills</h1>
 <p id="msg" role="alert"></p>
 <div class="cols">
-<form id="bill" class="card" autocomplete="off"><h2>Saved in the database</h2><label>Bill number<input name="billNo" readonly placeholder="Assigned on save"></label><label>Bill date<input name="billDate" type="date" required></label><label>Client name<input name="clientName" maxlength="150" required></label><label>Description<input name="description" maxlength="500" required></label><label>Details heading<input name="detailsTitle" maxlength="100" value="Influencer Details"></label>
-<h2>Names and amounts</h2><div id="items"></div><button type="button" id="add">Add name</button>
-<h2>Printed only</h2><label>Company address<textarea name="address" rows="4"></textarea></label><label>GST<input name="gst" ></label><h2>Payment details (kept on this computer)</h2><label>Account holder name<input name="holder" ></label><label>Account number<input name="account" ></label><label>IFSC<input name="ifsc" ></label><label>SWIFT code<input name="swift" ></label><label>Bank name<input name="bank" ></label><label>Branch<input name="branch" ></label><label>Aadhaar number<input name="aadhaar" ></label><label>PAN number<input name="pan" ></label>
-<button type="button" id="keep">Save payment details</button><button type="button" id="forget">Delete payment details</button>
-<button>Save and print</button><button type="button" id="new">New bill</button></form>
+<form id="bill" class="card" autocomplete="off">
+<label>Bill number<input name="billNo" readonly placeholder="Assigned on save"></label><label>Date<input name="billDate" type="date" required></label>
+<h2>From</h2><label>Name<input name="fromName" required></label><label>Address<input name="fromAddress" ></label><label>Email<input name="fromEmail" type="email"></label>
+<label>GST (optional)<input name="gst"></label><h2>Billed to</h2><label>Name<input name="clientName" maxlength="150" required></label><label>Address<input name="toAddress" ></label><label>Email<input name="toEmail" type="email"></label>
+<h2>Items: name, quantity, price</h2><div id="items"></div><button type="button" id="add">Add item</button>
+<label>Payment status<select name="status"><option value="full">Paid in full</option><option value="balance">Balance</option></select></label>
+<label id="paidBox" hidden>Amount paid<input name="paid" type="number" min="0" step="0.01"></label>
+<p id="due" hidden></p>
+<label>Payment method<select name="payMethod"><option>Cash</option><option>Cheque</option><option>UPI</option></select></label>
+<label id="upiBox" hidden>UPI number<input name="upi" maxlength="50"></label>
+<label>Note<input name="note" maxlength="300" value="Thank you for choosing us!"></label>
+<h2>Bank and ID details (kept in this browser)</h2><label>Account holder name<input name="holder"></label><label>Account number<input name="account"></label><label>IFSC<input name="ifsc"></label><label>SWIFT code<input name="swift"></label><label>Bank name<input name="bank"></label><label>Branch<input name="branch"></label><label>Aadhaar number<input name="aadhaar"></label><label>PAN number<input name="pan"></label>
+<button type="button" id="keep">Save details</button><button type="button" id="forget">Delete saved details</button>
+<button>Save and print</button><button type="button" id="new">New bill</button>
+</form>
 <article id="sheet"></article>
 </div>
 <section class="card saved"><h2>Saved bills</h2><ul id="list" data-empty="No bills saved yet."></ul></section>

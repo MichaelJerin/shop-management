@@ -59,6 +59,7 @@ public class SecurityConfig {
     @Bean
     UserDetailsService userDetailsService(UserRepository users) {
         return email -> users.findByEmail(email.toLowerCase(Locale.ROOT))
+            .filter(u -> "ADMIN".equals(u.getRole()))
             .map(u -> org.springframework.security.core.userdetails.User
                 .withUsername(u.getEmail())
                 .password(u.getPasswordHash())

@@ -14,8 +14,9 @@ public class BillController {
     // Only these fields are accepted and stored.
     record BillRequest(@NotNull LocalDate billDate,
                        @NotBlank @Size(max = 150) String clientName,
-                       @NotBlank @Size(max = 500) String description,
-                       @Size(max = 100) String detailsTitle,
+                       @NotNull @Pattern(regexp = "Cash|Cheque|UPI") String payMethod,
+                       @Size(max = 300) String note,
+                       @PositiveOrZero @Digits(integer = 10, fraction = 2) java.math.BigDecimal paid,
                        @NotEmpty List<@Valid BillItem> items) {}
 
     private final BillRepository bills;
@@ -53,14 +54,16 @@ public class BillController {
     private String nextBillNo() {
         String number;
         do {
-            number = String.format("%02d", bills.nextNumber());
+            number = String.format("%06d", bills.nextNumber());
         } while (bills.findByBillNo(number).isPresent());
         return number;
     }
 
     private Bill save(Bill bill, String number, BillRequest req) {
-        bill.update(number, req.billDate(), req.clientName(), req.description(),
-                    req.detailsTitle(), req.items());
+        bill.update(number, req.billDate(), req.clientName(), req.payMethod(), req.note(), req.items(), req.paid());
+        if (bill.getPaid().compareTo(bill.getTotal()) > 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         return bills.save(bill);
     }
 }

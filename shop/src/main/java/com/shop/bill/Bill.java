@@ -17,9 +17,10 @@ public class Bill {
     private LocalDate billDate;
     @Column(name = "client_name")
     private String clientName;
-    private String description;
-    @Column(name = "details_title")
-    private String detailsTitle;
+    @Column(name = "pay_method")
+    private String payMethod;
+    private String note;
+    private BigDecimal paid;
     private BigDecimal total;
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "bill_items", joinColumns = @JoinColumn(name = "bill_id"))
@@ -27,23 +28,25 @@ public class Bill {
     private List<BillItem> items = new ArrayList<>();
 
     public void update(String billNo, LocalDate billDate, String clientName,
-                       String description, String detailsTitle, List<BillItem> newItems) {
+                       String payMethod, String note, List<BillItem> newItems, BigDecimal paidNow) {
         this.billNo = billNo;
         this.billDate = billDate;
         this.clientName = clientName;
-        this.description = description;
-        this.detailsTitle = detailsTitle;
+        this.payMethod = payMethod;
+        this.note = note;
         items.clear();
-        items.addAll(newItems);
-        total = newItems.stream().map(BillItem::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+        newItems.forEach(i -> items.add(i.withAmount()));
+        total = items.stream().map(BillItem::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+        paid = paidNow == null ? total : paidNow; // nothing entered means paid in full
     }
 
     public Long getId() { return id; }
     public String getBillNo() { return billNo; }
     public LocalDate getBillDate() { return billDate; }
     public String getClientName() { return clientName; }
-    public String getDescription() { return description; }
-    public String getDetailsTitle() { return detailsTitle; }
+    public String getPayMethod() { return payMethod; }
+    public BigDecimal getPaid() { return paid == null ? total : paid; }
+    public String getNote() { return note; }
     public BigDecimal getTotal() { return total; }
     public List<BillItem> getItems() { return items; }
 }
